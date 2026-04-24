@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTGlobal | Professional Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #050505;
+            --accent: #2563eb;
+            --white: #ffffff;
+            --text-gray: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Arxa planda zəif neon hərəkətlilik */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000 100%);
+        }
+
+        .neon-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            filter: blur(150px);
+            opacity: 0.05;
+            border-radius: 50%;
+            animation: moveGlow 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveGlow {
+            0% { transform: translate(-10%, -10%); }
+            100% { transform: translate(50%, 40%); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        nav {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .hero {
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 8%;
+        }
+
+        .hero-content { animation: fadeInUp 1s ease-out; }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 22px 50px;
+            background-color: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Qayda Bölməsi - Yeni Modern Dizayn */
+        .application-zone {
+            padding: 100px 8%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .glass-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 60px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .glass-box h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .rule-text {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        /* Profil Grid */
+        .section { padding: 60px 8%; max-width: 1400px; margin: auto; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 45px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .card h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+        .card p { color: var(--text-gray); font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 100px 8% 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 60px;
+        }
+
+        .footer-info h4 {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .footer-info p { color: var(--text-gray); font-size: 1rem; }
+
+        @media (max-width: 768px) {
+            .glass-box { padding: 40px 20px; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation">
+        <div class="neon-glow"></div>
+    </div>
+
+    <nav>
+        <div class="logo">GT<span>Global</span></div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-gray);">FOUNDER: EMIL_0791</div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Global <br><span>Network</span> Solutions.</h1>
+            <p style="color: var(--text-gray); margin-bottom: 40px;">GTGlobal ilə peşəkar profil idarəçiliyi.</p>
+            <a href="#rules" class="btn">İştirak Qaydaları</a>
+        </div>
+    </header>
+
+    <section id="rules" class="application-zone">
+        <div class="glass-box">
+            <h2>Müraciət Proseduru</h2>
+            <p class="rule-text">
+                Platformada yer almaq və profilinizin siyahıya əlavə olunması üçün rəsmi müraciət tələb olunur. 
+                Siyahıya daxil edilən hər bir profil keyfiyyət standartlarımıza uyğun olaraq yoxlanılır.
+            </p>
+            <a href="https://instagram.com/emil_0791" target="_blank" class="btn">Instagram Vasitəsilə Müraciət Et</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 style="font-size: 2rem; font-weight: 900; margin-bottom: 40px;">Sistemdəki Profillər</h2>
+        
+        <div class="grid">
+            <a href="https://instagram.com/ekoodu.11" target="_blank" class="card">
+                <h3>@ekoodu.11</h3>
+                <p>GT NETWORK MEMBER</p>
+            </a>
+
+            <a href="https://instagram.com/soltan_absov" target="_blank" class="card">
+                <h3>@soltan_absov</h3>
+                <p>GT NETWORK MEMBER</p>
+            </a>
+
+            <a href="https://instagram.com/emil_0791" target="_blank" class="card">
+                <h3>@emil_0791</h3>
+                <p>PLATFORM FOUNDER</p>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div style="max-width: 400px;">
+                <div class="logo" style="margin-bottom: 20px;">GT<span>Global</span></div>
+                <p style="color: var(--text-gray);">İnstagram profillərinin önə çıxarılması və şəbəkə daxili böyümə üçün yaradılmış biznes platforması.</p>
+            </div>
+            <div class="footer-info">
+                <h4>Rəhbərlik</h4>
+                <p>Emil_0791</p>
+                <p>Platform CEO</p>
+            </div>
+            <div class="footer-info">
+                <h4>Əlaqə</h4>
+                <p>samsgoog28@gmail.com</p>
+                <p>Instagram: @emil_0791</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 80px; font-size: 0.7rem; color: #333; letter-spacing: 2px;">
+            &copy; 2026 GTGLOBAL. ALL RIGHTS RESERVED.
+        </p>
+    </footer>
+
+</body>
+</html>
